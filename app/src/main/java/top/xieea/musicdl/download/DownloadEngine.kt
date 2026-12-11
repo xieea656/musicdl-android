@@ -93,6 +93,12 @@ class DownloadEngine(
     @Volatile
     private var lastServiceStartAttemptMs: Long = 0L
 
+    @Volatile
+    private var serviceStartFailureLogged: Boolean = false
+
+    @Volatile
+    private var serviceRetryScheduled: Boolean = false
+
     init {
         partDir.mkdirs()
         coverDir.mkdirs()
@@ -213,6 +219,12 @@ class DownloadEngine(
     override suspend fun recoverOnStartup(): Int {
         val interrupted = dao.markAllInterrupted(System.currentTimeMillis())
         pruneOrphanCacheFiles()
+        // Tasks that were still QUEUED when the process died should keep going:
+        // the contract is "service runs while active tasks exist".
+        if (runCatching { dao.activeCount() }.getOrDefault(0) > 0) {
+            ensureService()
+            trigger.trySend(Unit)
+        }
         return interrupted
     }
 
@@ -221,6 +233,7 @@ class DownloadEngine(
     /** Called by [DownloadService] once it is in the foreground. */
     fun onServiceStarted(service: DownloadService) {
         serviceRef = service
+        serviceStartFailureLogged = false
         BilingualLog.i(LogEvent.DOWNLOAD_SERVICE_START, "active" to jobs.size.toString())
         trigger.trySend(Unit)
     }
@@ -235,19 +248,42 @@ class DownloadEngine(
         trigger.trySend(Unit)
     }
 
+    /**
+     * Starts the foreground service unless it is already running.
+     *
+     * If the platform refuses the start (for example a background FGS start
+     * restriction on Android 12+) a delayed retry is scheduled, so queued tasks
+     * can never sit idle forever without the user seeing a failure. The error is
+     * logged once per failure burst to keep the bilingual log readable.
+     */
     private fun ensureService() {
         if (serviceRef != null) return
         val now = System.currentTimeMillis()
         if (now - lastServiceStartAttemptMs < SERVICE_START_RETRY_MS) return
         lastServiceStartAttemptMs = now
         runCatching { DownloadService.start(context) }
+            .onSuccess { serviceStartFailureLogged = false }
             .onFailure { error ->
-                BilingualLog.exception(
-                    LogEvent.DOWNLOAD_SERVICE_START_FAILED,
-                    error,
-                    "error" to (error.message ?: error.javaClass.simpleName),
-                )
+                if (!serviceStartFailureLogged) {
+                    serviceStartFailureLogged = true
+                    BilingualLog.exception(
+                        LogEvent.DOWNLOAD_SERVICE_START_FAILED,
+                        error,
+                        "error" to (error.message ?: error.javaClass.simpleName),
+                    )
+                }
+                scheduleServiceRetry()
             }
+    }
+
+    private fun scheduleServiceRetry() {
+        if (serviceRetryScheduled) return
+        serviceRetryScheduled = true
+        scope.launch {
+            delay(SERVICE_START_RETRY_MS)
+            serviceRetryScheduled = false
+            trigger.trySend(Unit)
+        }
     }
 
     // -------------------------------------------------------------- scheduler
@@ -299,6 +335,10 @@ class DownloadEngine(
         }
         if (serviceRef == null) {
             ensureService()
+            if (serviceRef == null) {
+                // The service may still be starting; try again shortly.
+                scheduleServiceRetry()
+            }
             refreshNotification(force = true)
             return
         }
@@ -599,8 +639,12 @@ class DownloadEngine(
                 0L,
                 System.currentTimeMillis(),
             )
-            if (total > 0L && finalSize < total) {
-                throw DownloadIncompleteException(finalSize, total)
+            // Only the HTTP Content-Length is a hard guarantee; the resolver's
+            // size probe is a hint and may be slightly off (or wrong after a
+            // re-resolve), so it must not turn a complete file into a failure.
+            val requiredSize = if (contentLength > 0L) offset + contentLength else 0L
+            if (requiredSize > 0L && finalSize < requiredSize) {
+                throw DownloadIncompleteException(finalSize, requiredSize)
             }
             finalSize
         }
@@ -656,11 +700,23 @@ class DownloadEngine(
                 if (declaredLength > MAX_COVER_BYTES) {
                     throw IOException("cover too large: $declaredLength")
                 }
-                val bytes = body.bytes()
-                if (bytes.isEmpty()) throw IOException("empty cover body")
-                if (bytes.size > MAX_COVER_BYTES) throw IOException("cover too large: ${bytes.size}")
                 val file = coverFile(taskId)
-                file.outputStream().use { output -> output.write(bytes) }
+                var written = 0L
+                file.outputStream().use { output ->
+                    body.byteStream().use { input ->
+                        val buffer = ByteArray(COPY_BUFFER_SIZE)
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            written += read
+                            if (written > MAX_COVER_BYTES) {
+                                throw IOException("cover too large: $written")
+                            }
+                            output.write(buffer, 0, read)
+                        }
+                    }
+                }
+                if (written <= 0L) throw IOException("empty cover body")
                 file
             }
         }.onFailure { error ->
@@ -794,6 +850,8 @@ class DownloadEngine(
             }
             DownloadStatus.PAUSED -> Unit // Keep the .part file for resume.
             else -> {
+                // Unexpected stop (service killed / engine shutdown): keep the
+                // partial file so the user can resume where it stopped.
                 val updated = dao.markInterrupted(taskId, System.currentTimeMillis())
                 if (updated > 0) {
                     BilingualLog.w(
@@ -801,8 +859,6 @@ class DownloadEngine(
                         "taskId" to taskId.toString(),
                         "reason" to "download engine stopped",
                     )
-                    partFile(taskId).delete()
-                    coverFile(taskId).delete()
                 }
             }
         }

@@ -1,6 +1,8 @@
 package top.xieea.musicdl.data.repo
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
@@ -143,6 +145,14 @@ class DefaultSettingsRepository(
         }
         if (saved) {
             targetConfig?.update(mode, uri, displayPath)
+            // Persist the read/write grant immediately, otherwise the folder is
+            // unusable after the next process restart until the user picks it again.
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    Uri.parse(uri),
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            }
             BilingualLog.i(LogEvent.TARGET_DIR_CHANGED, "mode" to mode.name, "path" to displayPath)
         }
     }

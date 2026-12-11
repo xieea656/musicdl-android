@@ -35,6 +35,7 @@ class DownloadService : Service() {
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var channelReady = false
+    @Volatile
     private var stopping = false
     private var notificationPermissionLogged = false
 
@@ -159,11 +160,14 @@ class DownloadService : Service() {
         }
         ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, foregroundType)
     }.onFailure { error ->
-        BilingualLog.exception(
-            LogEvent.DOWNLOAD_SERVICE_START_FAILED,
-            error,
-            "error" to (error.message ?: error.javaClass.simpleName),
-        )
+        if (!startFailureLogged) {
+            startFailureLogged = true
+            BilingualLog.exception(
+                LogEvent.DOWNLOAD_SERVICE_START_FAILED,
+                error,
+                "error" to (error.message ?: error.javaClass.simpleName),
+            )
+        }
     }.isSuccess
 
     private fun logNotificationPermissionIfNeeded() {
@@ -203,6 +207,9 @@ class DownloadService : Service() {
     }.getOrNull()
 
     companion object {
+        @Volatile
+        private var startFailureLogged: Boolean = false
+
         private const val CHANNEL_ID: String = DownloadNotificationFormatter.CHANNEL_ID
         private const val NOTIFICATION_ID: Int = DownloadNotificationFormatter.NOTIFICATION_ID
         private const val WAKE_LOCK_TAG: String = "MusicDL:DownloadService"

@@ -13,6 +13,8 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.documentfile.provider.DocumentFile
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import top.xieea.musicdl.core.contracts.TargetStoreApi
 import top.xieea.musicdl.core.model.TargetMode
@@ -49,6 +51,14 @@ class DefaultTargetStore(
 
     private val resolver get() = context.contentResolver
 
+    /**
+     * Serialises name resolution + file creation: two concurrent downloads of
+     * the same song must not both observe `"x.mp3"` as free and create
+     * duplicates. The lock is held for the copy as well, which also keeps
+     * MediaStore IS_PENDING windows short and ordered.
+     */
+    private val writeMutex = Mutex()
+
     override fun currentDisplayPath(): String {
         val snapshot = config.snapshot()
         val mode = TargetModes.effectiveForSdk(snapshot.mode, Build.VERSION.SDK_INT)
@@ -63,62 +73,68 @@ class DefaultTargetStore(
 
     override suspend fun writeFile(source: File, displayName: String, mimeType: String): Result<String> =
         withContext(Dispatchers.IO) {
-            try {
-                Result.success(writeFileInternal(source, displayName, mimeType))
-            } catch (error: Exception) {
-                if (error is CancellationException) throw error
-                Result.failure(translate(error))
+            writeMutex.withLock {
+                try {
+                    Result.success(writeFileInternal(source, displayName, mimeType))
+                } catch (error: Exception) {
+                    if (error is CancellationException) throw error
+                    Result.failure(translate(error))
+                }
             }
         }
 
     override suspend fun writeTextFile(displayName: String, content: String): Result<String> =
         withContext(Dispatchers.IO) {
-            try {
-                Result.success(writeTextInternal(displayName, content))
-            } catch (error: Exception) {
-                if (error is CancellationException) throw error
-                Result.failure(translate(error))
+            writeMutex.withLock {
+                try {
+                    Result.success(writeTextInternal(displayName, content))
+                } catch (error: Exception) {
+                    if (error is CancellationException) throw error
+                    Result.failure(translate(error))
+                }
             }
         }
 
     override suspend fun exportLogs(files: List<File>): Result<String> = withContext(Dispatchers.IO) {
-        try {
-            val existing = files
-                .filter { it.isFile && it.length() > 0L }
-                .distinctBy { it.absolutePath }
-            if (existing.isEmpty()) {
-                throw TargetStoreException(
-                    zh = "没有可导出的日志文件",
-                    en = "There are no log files to export",
-                )
-            }
-            val displayPath = TargetPaths.LOGS_DISPLAY_PATH
-            existing.forEach { logFile ->
-                val name = sanitizeName(logFile.name)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    mediaStoreWrite(
-                        relativePath = TargetPaths.LOGS_RELATIVE_PATH,
-                        displayPath = displayPath,
-                        displayName = name,
-                        mimeType = MimeTypes.TEXT_PLAIN,
-                    ) { output ->
-                        logFile.inputStream().use { input -> input.copyTo(output, COPY_BUFFER_SIZE) }
-                    }
-                } else {
-                    legacyWrite(legacyLogsDir(), displayPath, name) { output ->
-                        logFile.inputStream().use { input -> input.copyTo(output, COPY_BUFFER_SIZE) }
+        writeMutex.withLock {
+            try {
+                val existing = files
+                    .filter { it.isFile && it.length() > 0L }
+                    .distinctBy { it.absolutePath }
+                if (existing.isEmpty()) {
+                    throw TargetStoreException(
+                        zh = "没有可导出的日志文件",
+                        en = "There are no log files to export",
+                    )
+                }
+                val displayPath = TargetPaths.LOGS_DISPLAY_PATH
+                existing.forEach { logFile ->
+                    val name = sanitizeName(logFile.name)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        mediaStoreWrite(
+                            relativePath = TargetPaths.LOGS_RELATIVE_PATH,
+                            displayPath = displayPath,
+                            displayName = name,
+                            mimeType = MimeTypes.TEXT_PLAIN,
+                        ) { output ->
+                            logFile.inputStream().use { input -> input.copyTo(output, COPY_BUFFER_SIZE) }
+                        }
+                    } else {
+                        legacyWrite(legacyLogsDir(), displayPath, name) { output ->
+                            logFile.inputStream().use { input -> input.copyTo(output, COPY_BUFFER_SIZE) }
+                        }
                     }
                 }
+                BilingualLog.i(
+                    LogEvent.LOG_EXPORTED,
+                    "dir" to displayPath,
+                    "count" to existing.size.toString(),
+                )
+                Result.success(displayPath)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                Result.failure(translate(error))
             }
-            BilingualLog.i(
-                LogEvent.LOG_EXPORTED,
-                "dir" to displayPath,
-                "count" to existing.size.toString(),
-            )
-            Result.success(displayPath)
-        } catch (error: Exception) {
-            if (error is CancellationException) throw error
-            Result.failure(translate(error))
         }
     }
 
