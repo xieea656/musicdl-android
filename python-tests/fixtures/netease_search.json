@@ -1,0 +1,78 @@
+{
+ "result": {
+  "songs": [
+   {
+    "id": 2668397359,
+    "name": "晴天 (原唱 周杰伦)",
+    "dt": 270738,
+    "publishTime": 1738684800000,
+    "fee": 8,
+    "ar": [
+     {
+      "name": "RyaVocal"
+     }
+    ],
+    "al": {
+     "name": "晴天",
+     "picUrl": "http://p2.music.126.net/-NVLOT5vt9I91LRiZV1TCQ==/109951170413587092.jpg"
+    },
+    "privilege": {
+     "maxBrLevel": "hires",
+     "maxbr": 999000,
+     "fl": 320000,
+     "dl": 0
+    },
+    "hr": 1394128,
+    "sq": 646443
+   },
+   {
+    "id": 3440441479,
+    "name": "晴天",
+    "dt": 112373,
+    "publishTime": 0,
+    "fee": 8,
+    "ar": [
+     {
+      "name": "Jay"
+     }
+    ],
+    "al": {
+     "name": "晴天",
+     "picUrl": "http://p2.music.126.net/gRjIWVVpJu_ogi5hsqotXw==/109951172952456016.jpg"
+    },
+    "privilege": {
+     "maxBrLevel": "hires",
+     "maxbr": 999000,
+     "fl": 320000,
+     "dl": 0
+    },
+    "hr": 1497807,
+    "sq": 735085
+   },
+   {
+    "id": 3443412579,
+    "name": "晴天",
+    "dt": 252760,
+    "publishTime": 0,
+    "fee": 8,
+    "ar": [
+     {
+      "name": "舟子"
+     }
+    ],
+    "al": {
+     "name": "晴天",
+     "picUrl": "http://p2.music.126.net/zaNwH72abhQkMgBhvuawDA==/109951174041028100.jpg"
+    },
+    "privilege": {
+     "maxBrLevel": "exhigh",
+     "maxbr": 320000,
+     "fl": 320000,
+     "dl": 0
+    },
+    "hr": null,
+    "sq": null
+   }
+  ]
+ }
+}

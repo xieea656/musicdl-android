@@ -1,0 +1,11 @@
+{
+ "status": 1,
+ "url": [
+  "http://fspc.kugou.com/202612112149/af7001ede09b71d1876d6491d41d05d8/v3/a925b6f4818f1f73ffd6b7e146010046/yp/full/ap1001_pi1_ct440400_s1079061919.mp3",
+  "http://fspc.tx.kugou.com/202612112149/621ccd7989143e8e97824ec1d623e2af/v3/a925b6f4818f1f73ffd6b7e146010046/yp/full/ap1001_pi1_ct440400_s1079061919.mp3"
+ ],
+ "extName": "mp3",
+ "bitRate": 128000,
+ "fileSize": 2145846,
+ "error": null
+}

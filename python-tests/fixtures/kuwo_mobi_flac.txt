@@ -1,0 +1,6 @@
+format=flac
+bitrate=2000
+url=http://kw-er.kuwo.cn/ae1bcfa02b44ad64513046f7b9c39ea9/6b1bff77/resource/30106/trackmedia/F000000bYDlc2XxKLs.flac?bitrate$2000&format$flac&source$kwplayer_ar_5.1.0.0_B_jiakong_vh.apk&type$convert_url2&user$0&loginUid$
+sig=4564570088075504826
+rid=228908
+type=0

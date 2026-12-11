@@ -482,9 +482,8 @@ def check_build_apk_job(report: Report, jobs: dict) -> None:
     job = jobs["build-apk"]
     needs = job.get("needs")
     report.check(
-        "build-apk waits for python-tests (fail fast)",
-        (isinstance(needs, str) and needs == "python-tests")
-        or (isinstance(needs, list) and "python-tests" in needs),
+        "build-apk runs in parallel with python-tests (compile feedback first)",
+        needs is None or needs == [],
         f"needs={needs!r}",
     )
     with_block = with_values(job)

@@ -19,6 +19,7 @@ import top.xieea.musicdl.core.model.SearchHit
 import top.xieea.musicdl.core.model.SearchRecord
 import top.xieea.musicdl.core.model.SourceIds
 import top.xieea.musicdl.ui.common.UiEvent
+import top.xieea.musicdl.ui.common.UiFormat
 
 /** Everything the search screen renders. Selection is stored as indices into [results]. */
 data class SearchUiState(
@@ -106,9 +107,7 @@ class SearchViewModel : ViewModel() {
 
     fun setSelected(index: Int, selected: Boolean) {
         _state.update { current ->
-            current.copy(
-                selected = if (selected) current.selected + index else current.selected - index,
-            )
+            current.copy(selected = UiFormat.toggleSelection(current.selected, index, selected))
         }
     }
 

@@ -76,6 +76,10 @@ object UiFormat {
         return preferred.ifBlank { fallback }.trim()
     }
 
+    /** Pure selection toggle shared by the search and history-detail screens. */
+    fun toggleSelection(current: Set<Int>, index: Int, selected: Boolean): Set<Int> =
+        if (selected) current + index else current - index
+
     /** Order used when mixing search hits from several sources. */
     fun sourceOrder(source: String): Int {
         val index = SourceIds.ALL.indexOf(source)

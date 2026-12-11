@@ -19,6 +19,7 @@ import top.xieea.musicdl.core.ServiceLocator
 import top.xieea.musicdl.core.model.SearchHit
 import top.xieea.musicdl.core.model.SearchRecord
 import top.xieea.musicdl.ui.common.UiEvent
+import top.xieea.musicdl.ui.common.UiFormat
 
 /** Level-2 page state: one saved search record and the songs it produced. */
 data class HistoryDetailUiState(
@@ -89,9 +90,7 @@ class HistoryDetailViewModel : ViewModel() {
 
     fun setSelected(index: Int, selected: Boolean) {
         _state.update { current ->
-            current.copy(
-                selected = if (selected) current.selected + index else current.selected - index,
-            )
+            current.copy(selected = UiFormat.toggleSelection(current.selected, index, selected))
         }
     }
 

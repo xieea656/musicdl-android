@@ -320,15 +320,6 @@ class DownloadEngine(
         refreshNotification(force = false)
     }
 
-    private suspend fun refreshServiceState() {
-        val active = dao.activeCount()
-        if (active > 0) {
-            ensureService()
-        } else if (jobs.isEmpty()) {
-            serviceRef?.requestStop()
-        }
-    }
-
     // ------------------------------------------------------------------ task
 
     private suspend fun runTask(taskId: Long) {
@@ -408,10 +399,10 @@ class DownloadEngine(
         val downloadedBytes = downloadAudio(taskId, resolved, part)
 
         // 4) Cover art, lyrics and tags.
-        val currentSettings = currentSettings()
-        val cover = if (currentSettings.embedCover) downloadCover(taskId, resolved, task) else null
-        val lyrics = fetchLyricsIfNeeded(task, resolved, currentSettings)
-        tagAudioFile(taskId, task, resolved, part, cover, lyrics, currentSettings)
+        val taskSettings = currentSettings()
+        val cover = if (taskSettings.embedCover) downloadCover(taskId, resolved, task) else null
+        val lyrics = fetchLyricsIfNeeded(task, resolved, taskSettings)
+        tagAudioFile(taskId, task, resolved, part, cover, lyrics, taskSettings)
 
         // 5) Publish into the user-visible target folder.
         val extension = resolved.ext
@@ -433,7 +424,7 @@ class DownloadEngine(
         val finalSize = if (part.exists()) part.length() else downloadedBytes
         BilingualLog.i(LogEvent.FILE_SAVED, "path" to finalPath)
 
-        if (currentSettings.writeLrc && lyrics.isNotBlank()) {
+        if (taskSettings.writeLrc && lyrics.isNotBlank()) {
             val lrcResult = targetStore.writeTextFile(FileNames.lrcNameFor(finalName), lyrics)
             lrcResult.onSuccess { lrcPath -> BilingualLog.i(LogEvent.FILE_SAVED, "path" to lrcPath) }
             lrcResult.onFailure { error ->
@@ -731,7 +722,7 @@ class DownloadEngine(
             BilingualLog.w(
                 LogEvent.TAG_FAILED,
                 "taskId" to taskId.toString(),
-                "reason" to "python engine is not ready",
+                "error" to "python engine is not ready",
             )
             return
         }
@@ -766,7 +757,7 @@ class DownloadEngine(
             BilingualLog.w(
                 LogEvent.TAG_FAILED,
                 "taskId" to taskId.toString(),
-                "reason" to response.message.ifBlank { "tagging failed" },
+                "error" to response.message.ifBlank { "tagging failed" },
             )
         }
     }
@@ -916,12 +907,6 @@ class DownloadEngine(
 
     private fun displayTitle(title: String, fallback: String): String =
         title.ifBlank { fallback.ifBlank { "unknown" } }
-
-    /** Kept for clarity: the service observes the queue through Room, not through this call. */
-    @Suppress("unused")
-    private suspend fun wakeServiceState() {
-        refreshServiceState()
-    }
 
     private companion object {
         const val PYTHON_READY_TIMEOUT_MS: Long = 10_000L

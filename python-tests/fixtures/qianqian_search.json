@@ -1,0 +1,147 @@
+{
+ "data": {
+  "typeTrack": [
+   {
+    "TSID": "T10065400429",
+    "title": "等晴天",
+    "artist": [
+     {
+      "artistCode": "A10273267",
+      "gender": "男",
+      "name": "周深",
+      "artistType": 38,
+      "artistTypeName": "歌手",
+      "pic": "https://img01.dmhmusic.com/0206/M00/73/60/ChR461tNCq6ATOwZAAG214sWjCA734.jpg",
+      "region": "内地"
+     }
+    ],
+    "albumTitle": "等晴天",
+    "duration": 268,
+    "pic": "https://img01.dmhmusic.com/0513/M00/99/81/ChAKFGnMhpKAdxeRAA8QjCMTD1I496.jpg",
+    "releaseDate": "2026-04-15T00:00:00.000Z",
+    "lyric": "https://static-qianqian.taihe.com/0513/M00/49/E2/ChAKB2ne9niABNBLAAAOFkS3olY749.lrc",
+    "allRate": [
+     "3000",
+     "320",
+     "64",
+     "128"
+    ],
+    "rateFileInfo": {
+     "3000": {
+      "size": 57635329,
+      "format": "flac"
+     },
+     "320": {
+      "size": 10759932,
+      "format": "mp3"
+     },
+     "64": {
+      "size": 2151918,
+      "format": "aac"
+     },
+     "128": {
+      "size": 4304124,
+      "format": "mp3"
+     }
+    },
+    "pay_model": 3,
+    "isVip": 1,
+    "isPaid": 0
+   },
+   {
+    "TSID": "T10065639572",
+    "title": "笑眼晴天",
+    "artist": [
+     {
+      "artistCode": "A12329785",
+      "gender": "未知",
+      "name": "老康",
+      "artistType": 38,
+      "artistTypeName": "歌手",
+      "pic": "",
+      "region": ""
+     }
+    ],
+    "albumTitle": "笑眼晴天",
+    "duration": 164,
+    "pic": "https://img01.dmhmusic.com/0513/M00/38/1F/ChAKCGrcgZiAVIJzAATD7G6MbfM869.jpg",
+    "releaseDate": "2026-10-27T00:00:00.000Z",
+    "lyric": "https://static-qianqian.taihe.com/0513/M00/70/CA/ChAKB2rcgeKAUIq8AAAFSwmenkA091.lrc",
+    "allRate": [
+     "64",
+     "3000",
+     "320",
+     "128"
+    ],
+    "rateFileInfo": {
+     "64": {
+      "size": 1320637,
+      "format": "aac"
+     },
+     "3000": {
+      "size": 19668593,
+      "format": "flac"
+     },
+     "320": {
+      "size": 6601709,
+      "format": "mp3"
+     },
+     "128": {
+      "size": 2640710,
+      "format": "mp3"
+     }
+    },
+    "pay_model": 2,
+    "isVip": 0,
+    "isPaid": 0
+   },
+   {
+    "TSID": "T10065235131",
+    "title": "晴天独白",
+    "artist": [
+     {
+      "artistCode": "A10132678",
+      "gender": "男",
+      "name": "李博",
+      "artistType": 38,
+      "artistTypeName": "歌手",
+      "pic": "https://img01.dmhmusic.com/0206/M00/72/40/ChR47FtM_BSAc-jWAAGet84_SX8561.jpg",
+      "region": "内地"
+     }
+    ],
+    "albumTitle": "晴天独白",
+    "duration": 254,
+    "pic": "https://img01.dmhmusic.com/0208/M00/70/F6/ChR47GgRp3yAaDUmAAd0Vog3Iwg396.jpg",
+    "releaseDate": "2025-05-04T12:25:00.000Z",
+    "lyric": "",
+    "allRate": [
+     "3000",
+     "64",
+     "128",
+     "320"
+    ],
+    "rateFileInfo": {
+     "3000": {
+      "size": 21791109,
+      "format": "flac"
+     },
+     "64": {
+      "size": 1814073,
+      "format": "aac"
+     },
+     "128": {
+      "size": 3626675,
+      "format": "mp3"
+     },
+     "320": {
+      "size": 9066623,
+      "format": "mp3"
+     }
+    },
+    "pay_model": 3,
+    "isVip": 1,
+    "isPaid": 0
+   }
+  ]
+ }
+}

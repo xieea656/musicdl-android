@@ -1,7 +1,8 @@
 name: Android CI
 
 # APKs are built ONLY by GitHub Actions (no local Android toolchain required).
-# Gate order: python-tests -> build-apk -> build-release (v* tags only).
+# Jobs: python-tests and build-apk run in PARALLEL for fast compile feedback;
+# build-release (v* tags) needs BOTH, so a release can never skip the gates.
 # Local pre-flight: python scripts/check_workflow.py && python scripts/verify_consistency.py
 
 on:
@@ -42,7 +43,6 @@ jobs:
 
   build-apk:
     name: Build debug APK
-    needs: [python-tests]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

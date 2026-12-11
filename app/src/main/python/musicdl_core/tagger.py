@@ -103,7 +103,11 @@ def _apply_id3(tags, fields: dict, cover_data: bytes, cover_mime: str) -> list:
     embedded = []
 
     def put(frame_id, frame):
-        tags.delall(frame_id)
+        # Description/lang suffixes make the real ID3 key e.g. "USLT::chi" or
+        # "APIC:Cover"; delete every matching prefixed frame so re-tagging
+        # never accumulates duplicates.
+        for key in [key for key in tags.keys() if key == frame_id or key.startswith(frame_id + ":")]:
+            del tags[key]
         tags.add(frame)
         embedded.append(frame_id)
 
@@ -296,7 +300,12 @@ def _verify(path: str, ext: str) -> list:
     present = []
 
     def has_id3(frame_id):
-        return tags.get(frame_id) is not None
+        # Exact keys for TIT2/TPE1/...; prefix match for frames whose key
+        # carries a description/language suffix (USLT::chi, APIC:Cover, ...).
+        for key in tags.keys():
+            if key == frame_id or key.startswith(frame_id + ":"):
+                return bool(tags[key])
+        return False
 
     if ext in ("mp3", "wav", "wave", "aiff", "aif"):
         checks = {

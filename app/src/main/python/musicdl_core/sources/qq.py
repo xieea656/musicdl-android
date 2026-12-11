@@ -73,10 +73,11 @@ class QQClient(SourceClient):
     name = "QQ 音乐"
     referer = "https://y.qq.com/"
     SEARCH_URL = "https://u.y.qq.com/cgi-bin/musicu.fcg"
+    SMARTBOX_URL = "https://c.y.qq.com/splcloud/fcgi-bin/smartbox_new.fcg"
     LYRIC_URL = "https://c.y.qq.com/lyric/fcgi-bin/fcg_query_lyric_new.fcg"
 
     # --- search -----------------------------------------------------------
-    def search(self, keyword: str, limit: int) -> list:
+    def _search_via_musicu(self, keyword: str, limit: int) -> list:
         params = {
             "searchid": str(int(__import__("time").time() * 1000)),
             "query": keyword,
@@ -105,10 +106,8 @@ class QQClient(SourceClient):
             [f"{SEARCH_MODULE}.{SEARCH_METHOD}", "data", "body"],
         )
         rows = (body or {}).get("item_song") if isinstance(body, dict) else None
-        if not isinstance(rows, list):
-            raise SourceError("QQ 音乐搜索接口返回异常")
         hits = []
-        for row in rows[: max(limit, 1)]:
+        for row in (rows or [])[: max(limit, 1)]:
             if not isinstance(row, dict):
                 continue
             file_info = row.get("file") or {}
@@ -146,6 +145,49 @@ class QQClient(SourceClient):
             if hit:
                 hits.append(hit)
         return hits
+
+    def _search_via_smartbox(self, keyword: str, limit: int) -> list:
+        """Fallback catalogue used when the mobile search module asks for login."""
+        data = http.get_json(
+            self.SMARTBOX_URL,
+            params={"key": keyword, "format": "json", "inCharset": "utf-8", "outCharset": "utf-8"},
+            headers={"User-Agent": http.DEFAULT_UA, "Referer": self.referer},
+            timeout=http.SEARCH_TIMEOUT,
+        )
+        rows = util.safe_get(data, ["data", "song", "itemlist"])
+        hits = []
+        for row in (rows or [])[: max(limit, 1)]:
+            if not isinstance(row, dict):
+                continue
+            record = {
+                "mid": row.get("mid"),
+                "title": row.get("name"),
+                "singer": row.get("singer"),
+                "album": None,
+                "interval": 0,
+                "time_public": "",
+                "file": {},
+                "pay": None,
+            }
+            hit = self._hit(
+                source_id=row.get("mid"),
+                title=row.get("name"),
+                artist=row.get("singer"),
+                album="",
+                duration_sec=0,
+                cover_url="",
+                quality_hint="",
+                record=record,
+            )
+            if hit:
+                hits.append(hit)
+        return hits
+
+    def search(self, keyword: str, limit: int) -> list:
+        hits = self._search_via_musicu(keyword, limit)
+        if hits:
+            return hits
+        return self._search_via_smartbox(keyword, limit)
 
     # --- resolve ----------------------------------------------------------
     def resolve(self, record: dict, prefer_lossless: bool = True) -> dict:

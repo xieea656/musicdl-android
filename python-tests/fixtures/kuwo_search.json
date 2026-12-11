@@ -1,0 +1,46 @@
+{
+ "abslist": [
+  {
+   "MUSICRID": "MUSIC_228908",
+   "SONGNAME": "晴天",
+   "ARTIST": "周杰伦",
+   "ALBUM": "叶惠美",
+   "DURATION": "269",
+   "MVPIC": "324/s4s75/52/1458871193.jpg",
+   "hts_MVPIC": "https://img3.kuwo.cn/wmvpic/324/s4s75/52/1458871193.jpg",
+   "web_albumpic_short": "120/s3s94/93/211513640.jpg",
+   "MINFO": "level:ff,bitrate:2000,format:flac,size:52.83Mb;level:p,bitrate:192,format:ogg,size:5.59Mb;level:p,bitrate:300,format:ogg,size:9.85Mb;level:h,bitrate:100,format:ogg,size:2.79Mb;level:p,bitrate:320,format:mp3,size:10.29Mb;level:s,bitrate:48,format:aac,size:1.57Mb;level:h,bitrate:128,format:mp3,size:4.12Mb",
+   "ALBUMID": "1293",
+   "PAY": "16711935",
+   "FORMAT": "wma"
+  },
+  {
+   "MUSICRID": "MUSIC_197123020",
+   "SONGNAME": "晴天+告白气球 (Live)",
+   "ARTIST": "周杰伦",
+   "ALBUM": "",
+   "DURATION": "506",
+   "MVPIC": "",
+   "hts_MVPIC": "",
+   "web_albumpic_short": "",
+   "MINFO": "level:s,bitrate:48,format:aac,size:2.94Mb;level:h,bitrate:128,format:mp3,size:7.73Mb",
+   "ALBUMID": "0",
+   "PAY": "16515324",
+   "FORMAT": "wma"
+  },
+  {
+   "MUSICRID": "MUSIC_80456317",
+   "SONGNAME": "晴天 (Live)",
+   "ARTIST": "周杰伦",
+   "ALBUM": "周杰伦地表最强世界巡回演唱会",
+   "DURATION": "249",
+   "MVPIC": "324/11/84/2657404383.jpg",
+   "hts_MVPIC": "https://img4.kuwo.cn/wmvpic/324/11/84/2657404383.jpg",
+   "web_albumpic_short": "120/s4s8/36/1331466664.jpg",
+   "MINFO": "level:ff,bitrate:2000,format:flac,size:51.87Mb;level:p,bitrate:192,format:ogg,size:5.2Mb;level:p,bitrate:300,format:ogg,size:8.95Mb;level:h,bitrate:100,format:ogg,size:2.66Mb;level:p,bitrate:320,format:mp3,size:9.53Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:h,bitrate:128,format:mp3,size:3.81Mb",
+   "ALBUMID": "11246770",
+   "PAY": "16711935",
+   "FORMAT": "wma"
+  }
+ ]
+}
