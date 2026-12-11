@@ -94,15 +94,12 @@ android {
 chaquopy {
     defaultConfig {
         version = "3.12"
+        // The build machine must have a matching Python; CI provisions 3.12 on PATH.
+        buildPython("python3")
         pip {
             // The Python core only needs HTTP + tag writing; both are pure Python.
             install("requests==2.32.3")
             install("mutagen==1.47.0")
-        }
-    }
-    sourceSets {
-        getByName("main") {
-            srcDir("src/main/python")
         }
     }
 }
