@@ -247,4 +247,27 @@ enum class LogEvent(
         "Network error: url={url} status={code} reason={error}",
         LogLevel.WARN,
     ),
+    DOWNLOAD_RETRY(
+        "DOWNLOAD_RETRY",
+        "下载已重试：任务={taskId} 歌曲={title}",
+        "Download retried: task={taskId} title={title}",
+    ),
+    DOWNLOAD_SERVICE_START_FAILED(
+        "DOWNLOAD_SERVICE_START_FAILED",
+        "下载服务启动失败：{error}",
+        "Failed to start the download service: {error}",
+        LogLevel.ERROR,
+    ),
+    LRC_WRITE_FAILED(
+        "LRC_WRITE_FAILED",
+        "歌词文件写入失败：任务={taskId} 原因={error}",
+        "Failed to write the lyric file: task={taskId} reason={error}",
+        LogLevel.WARN,
+    ),
+    SETTINGS_WRITE_FAILED(
+        "SETTINGS_WRITE_FAILED",
+        "设置保存失败：{key} 原因={error}",
+        "Failed to save a setting: {key} reason={error}",
+        LogLevel.WARN,
+    ),
 }

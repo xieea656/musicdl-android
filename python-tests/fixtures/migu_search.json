@@ -1,0 +1,267 @@
+{
+ "songResultData": {
+  "result": [
+   {
+    "contentId": "600902000006889366",
+    "copyrightId": "60054701923",
+    "name": "晴天",
+    "singers": [
+     {
+      "id": "112",
+      "name": "周杰伦"
+     }
+    ],
+    "albums": [
+     {
+      "id": "8592",
+      "name": "叶惠美",
+      "type": "1"
+     }
+    ],
+    "duration": null,
+    "lyricUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/5b/o7/70896c574ad040789a981d164fe24ff9",
+    "imgItems": [
+     {
+      "imgSizeType": "01",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/4t/9y/a64e69c4d8c54f59b580b1a25ae5ceb3.webp"
+     },
+     {
+      "imgSizeType": "02",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/4t/9y/b604231d05474ddfb7a48a094cb63e37.webp"
+     },
+     {
+      "imgSizeType": "03",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/4t/9y/679feb591df148ddbc1e98110cd108de.webp"
+     }
+    ],
+    "rateFormats": [
+     {
+      "formatType": "LQ",
+      "resourceType": "3",
+      "size": "2158842",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "PQ",
+      "resourceType": "2",
+      "size": "4317311",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "HQ",
+      "resourceType": "2",
+      "size": "10792962",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "SQ",
+      "resourceType": "E",
+      "size": "31529675",
+      "fileType": null
+     }
+    ],
+    "newRateFormats": [
+     {
+      "formatType": "PQ",
+      "resourceType": "2",
+      "size": "4317311",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "HQ",
+      "resourceType": "2",
+      "size": "10792962",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "SQ",
+      "resourceType": "E",
+      "size": "31529675",
+      "fileType": null
+     }
+    ],
+    "audioFormats": []
+   },
+   {
+    "contentId": "600913000007163534",
+    "copyrightId": "60054704101",
+    "name": "晴天 (Live)",
+    "singers": [
+     {
+      "id": "112",
+      "name": "周杰伦"
+     }
+    ],
+    "albums": [
+     {
+      "id": "1125329686",
+      "name": "周杰伦地表最强世界巡回演唱会",
+      "type": "1"
+     }
+    ],
+    "duration": null,
+    "lyricUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/3u/hb/fe30fb977b88415b921b3cb31f953a25",
+    "imgItems": [
+     {
+      "imgSizeType": "01",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/4t/ac/8fb06e4185984082b48b8defc8643c8a.webp"
+     },
+     {
+      "imgSizeType": "02",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/4t/ae/1adee4062d7e4a3c816d57802d57c329.webp"
+     },
+     {
+      "imgSizeType": "03",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/4t/ae/1097fc9fd50543599bcd6cd978200bd8.webp"
+     }
+    ],
+    "rateFormats": [
+     {
+      "formatType": "LQ",
+      "resourceType": "3",
+      "size": "1999182",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "PQ",
+      "resourceType": "2",
+      "size": "3997991",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "HQ",
+      "resourceType": "2",
+      "size": "9994661",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "SQ",
+      "resourceType": "E",
+      "size": "30477128",
+      "fileType": null
+     }
+    ],
+    "newRateFormats": [
+     {
+      "formatType": "PQ",
+      "resourceType": "2",
+      "size": "3997991",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "HQ",
+      "resourceType": "2",
+      "size": "9994661",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "SQ",
+      "resourceType": "E",
+      "size": "30477128",
+      "fileType": null
+     },
+     {
+      "formatType": "ZQ",
+      "resourceType": "2",
+      "size": null,
+      "fileType": null
+     }
+    ],
+    "audioFormats": []
+   },
+   {
+    "contentId": "600919000007740944",
+    "copyrightId": "60054704576",
+    "name": "晴天 (Live)",
+    "singers": [
+     {
+      "id": "112",
+      "name": "周杰伦"
+     }
+    ],
+    "albums": [
+     {
+      "id": "23799",
+      "name": "周杰伦 2004 无与伦比 演唱会 Live CD",
+      "type": "1"
+     }
+    ],
+    "duration": null,
+    "lyricUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/1w/96/bp",
+    "imgItems": [
+     {
+      "imgSizeType": "01",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/5k/yo/258ca1213ef64db49f4b8ecb1f124c95.webp"
+     },
+     {
+      "imgSizeType": "02",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/5k/yo/ae0190f58ff749a1989a236cdd22f6e9.webp"
+     },
+     {
+      "imgSizeType": "03",
+      "img": "https://d.musicapp.migu.cn/data/oss/resource/00/5k/yo/d00869828c2e4ca2b1ca4144ec7e7a41.webp"
+     }
+    ],
+    "rateFormats": [
+     {
+      "formatType": "LQ",
+      "resourceType": "3",
+      "size": "2395617",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "PQ",
+      "resourceType": "2",
+      "size": "4790860",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "HQ",
+      "resourceType": "2",
+      "size": "11976832",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "SQ",
+      "resourceType": "E",
+      "size": "38127094",
+      "fileType": null
+     },
+     {
+      "formatType": "AV3A",
+      "resourceType": "2",
+      "size": "31140081",
+      "fileType": "m4a"
+     }
+    ],
+    "newRateFormats": [
+     {
+      "formatType": "PQ",
+      "resourceType": "2",
+      "size": "4790860",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "HQ",
+      "resourceType": "2",
+      "size": "11976832",
+      "fileType": "mp3"
+     },
+     {
+      "formatType": "SQ",
+      "resourceType": "E",
+      "size": "38127094",
+      "fileType": null
+     },
+     {
+      "formatType": "AV3A",
+      "resourceType": "2",
+      "size": "31140081",
+      "fileType": "m4a"
+     }
+    ],
+    "audioFormats": []
+   }
+  ]
+ }
+}

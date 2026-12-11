@@ -17,25 +17,59 @@
     <string name="action_resume">Resume</string>
     <string name="action_export">Export</string>
     <string name="action_clear">Clear</string>
+    <string name="action_back">Back</string>
+    <string name="action_download">Download</string>
+    <string name="action_download_selected">Download selected</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_clear_finished">Clear finished</string>
+    <string name="action_decrease">Decrease</string>
+    <string name="action_increase">Increase</string>
+    <string name="loading">Loading…</string>
     <string name="unknown_artist">Unknown artist</string>
     <string name="unknown_album">Unknown album</string>
+    <string name="toast_operation_failed">Operation failed: %1$s</string>
+
+    <!-- Music sources -->
+    <string name="source_kuwo">Kuwo</string>
+    <string name="source_kugou">Kugou</string>
+    <string name="source_netease">NetEase Cloud</string>
+    <string name="source_qianqian">Qianqian</string>
+    <string name="source_migu">Migu</string>
+    <string name="source_qq">QQ Music</string>
+    <string name="source_other">Other</string>
 
     <!-- Search -->
     <string name="search_hint">Song or artist…</string>
     <string name="search_button">Search</string>
     <string name="search_empty">Search across music platforms. Results are kept in History.</string>
     <string name="search_no_results">No results. Try another keyword or enable more sources.</string>
+    <string name="search_clear">Clear results</string>
+    <string name="search_loading">Searching…</string>
+    <string name="search_no_source">No sources enabled. Turn one on in Settings.</string>
+    <string name="search_error_title">Search failed</string>
+    <string name="search_results_count">%1$d results</string>
+    <string name="search_selected_count">%1$d selected</string>
+    <string name="toast_select_source">Select at least one source</string>
+    <string name="toast_added_count">Added %1$d songs to downloads</string>
 
     <!-- History -->
     <string name="history_empty">No search history yet.</string>
+    <string name="history_empty_hint">Searches you run will appear here.</string>
     <string name="history_title">History</string>
     <string name="history_songs_count">%1$d songs</string>
+    <string name="history_sources_label">Sources: %1$s</string>
     <string name="history_detail_title">Search results</string>
+    <string name="history_detail_empty">No songs in this record.</string>
     <string name="history_delete_confirm">Delete this search record?</string>
+    <string name="history_clear_all">Clear history</string>
+    <string name="history_clear_confirm">Clear all search history?</string>
+    <string name="history_loading">Loading…</string>
 
     <!-- Downloads -->
     <string name="downloads_title">Downloads</string>
     <string name="downloads_empty">No downloads yet.</string>
+    <string name="downloads_empty_hint">Downloads you start will appear here.</string>
     <string name="downloads_status_completed">Completed</string>
     <string name="downloads_status_running">In progress</string>
     <string name="downloads_status_interrupted">Interrupted</string>
@@ -43,26 +77,57 @@
     <string name="downloads_status_queued">Queued</string>
     <string name="downloads_status_failed">Failed</string>
     <string name="downloads_status_canceled">Canceled</string>
+    <string name="downloads_clear_finished_confirm">Clear finished download records?</string>
+    <string name="downloads_progress_bytes">%1$s / %2$s</string>
+    <string name="downloads_speed">%1$s/s</string>
+    <string name="downloads_percent">%1$d%%</string>
+    <string name="downloads_completed_to">Saved to %1$s</string>
+    <string name="downloads_error">Error: %1$s</string>
+    <string name="downloads_unknown_error">Unknown error</string>
+    <string name="downloads_tasks_count">%1$d tasks</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_target_dir">Target folder</string>
     <string name="settings_target_dir_default">Download/Music (default)</string>
     <string name="settings_target_dir_change">Change…</string>
+    <string name="settings_target_dir_reset">Reset to default</string>
+    <string name="settings_target_reset_confirm">Reset the target folder to Download/Music?</string>
     <string name="settings_sources">Music sources</string>
+    <string name="settings_sources_hint">Tap a source to enable or disable it.</string>
     <string name="settings_quality">Prefer lossless</string>
     <string name="settings_write_lrc">Save .lrc lyrics next to songs</string>
     <string name="settings_embed_cover">Embed cover art</string>
     <string name="settings_embed_lyrics">Embed lyrics</string>
+    <string name="settings_download_options">Download options</string>
+    <string name="settings_search_limit">Results per source</string>
+    <string name="settings_concurrent">Concurrent downloads</string>
     <string name="settings_logs">Logs</string>
+    <string name="settings_log_level">Log level</string>
     <string name="settings_log_path_en">English log path</string>
     <string name="settings_log_path_zh">Chinese log path</string>
+    <string name="settings_log_files_count">%1$d files</string>
     <string name="settings_export_logs">Export logs</string>
     <string name="settings_about">About</string>
+    <string name="settings_about_version">Version %1$s</string>
+    <string name="settings_about_license">License</string>
+    <string name="settings_about_license_value">PolyForm Noncommercial 1.0.0</string>
+    <string name="settings_about_repo">Source code</string>
+    <string name="settings_about_repo_value">github.com/xieea656/musicdl-android</string>
+
+    <!-- Log levels -->
+    <string name="log_level_error">Error</string>
+    <string name="log_level_warn">Warning</string>
+    <string name="log_level_info">Info</string>
+    <string name="log_level_debug">Debug</string>
 
     <!-- Toasts / errors -->
     <string name="toast_added_to_downloads">Added to downloads</string>
     <string name="toast_python_not_ready">Python engine is not ready yet</string>
     <string name="toast_search_failed">Search failed: %1$s</string>
     <string name="toast_download_failed">Download failed: %1$s</string>
+    <string name="toast_folder_changed">Target folder updated</string>
+    <string name="toast_target_reset">Target folder reset to default</string>
+    <string name="toast_logs_exported">Logs exported to %1$s</string>
+    <string name="toast_export_failed">Export failed: %1$s</string>
 </resources>
