@@ -1,0 +1,28 @@
+{
+  "$comment": "Kotlin <-> Python bridge contract. Both sides must agree with this file; scripts/verify_consistency.py enforces it.",
+  "version": "1.0.0",
+  "functions": {
+    "version": { "args": [], "returns": "string" },
+    "probe_sources": { "args": [], "returns": "json-array<SourceInfo>" },
+    "search": {
+      "args": ["keyword:string", "sources:csv", "limit:int"],
+      "returns": "SearchResponse"
+    },
+    "resolve": { "args": ["payloadJson:string"], "returns": "ResolvedSong" },
+    "fetch_lyrics": { "args": ["payloadJson:string"], "returns": "LyricsResponse" },
+    "tag_audio": { "args": ["payloadJson:string"], "returns": "TagAudioResponse" }
+  },
+  "types": {
+    "SearchResponse": ["ok", "keyword", "results", "errors", "elapsedMs", "message"],
+    "SearchHit": ["id", "source", "sourceId", "title", "artist", "album", "durationSec", "coverUrl", "year", "qualityHint", "raw"],
+    "SearchError": ["source", "message"],
+    "ResolvedSong": ["ok", "message", "source", "sourceId", "title", "artist", "album", "ext", "qualityLabel", "bitrateKbps", "sampleRateHz", "bitDepth", "fileSizeBytes", "durationSec", "downloadUrl", "headers", "coverUrl", "lyric", "lyricProvider", "validated"],
+    "DownloadHeaders": ["userAgent", "referer", "cookies"],
+    "LyricsRequest": ["source", "sourceId", "title", "artist", "album", "raw"],
+    "LyricsResponse": ["ok", "lyrics", "provider", "message"],
+    "TagAudioRequest": ["path", "title", "artist", "album", "albumArtist", "trackNumber", "year", "source", "comment", "coverPath", "lyrics"],
+    "TagAudioResponse": ["ok", "message", "ext", "embedded"],
+    "SourceInfo": ["id", "name", "capabilities", "notes"]
+  },
+  "sources": ["kuwo", "kugou", "netease", "qianqian", "migu", "qq"]
+}

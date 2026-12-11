@@ -1,0 +1,34 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+.cxx/
+.kotlin/
+output.json
+app/release/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Local working copies of upstream reference material (not committed)
+work/
+ref-web/
+tmp/
+probe_out/

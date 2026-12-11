@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MusicDL</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_search">Search</string>
+    <string name="nav_history">History</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Generic -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">OK</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_export">Export</string>
+    <string name="action_clear">Clear</string>
+    <string name="unknown_artist">Unknown artist</string>
+    <string name="unknown_album">Unknown album</string>
+
+    <!-- Search -->
+    <string name="search_hint">Song or artist…</string>
+    <string name="search_button">Search</string>
+    <string name="search_empty">Search across music platforms. Results are kept in History.</string>
+    <string name="search_no_results">No results. Try another keyword or enable more sources.</string>
+
+    <!-- History -->
+    <string name="history_empty">No search history yet.</string>
+    <string name="history_title">History</string>
+    <string name="history_songs_count">%1$d songs</string>
+    <string name="history_detail_title">Search results</string>
+    <string name="history_delete_confirm">Delete this search record?</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_empty">No downloads yet.</string>
+    <string name="downloads_status_completed">Completed</string>
+    <string name="downloads_status_running">In progress</string>
+    <string name="downloads_status_interrupted">Interrupted</string>
+    <string name="downloads_status_paused">Paused</string>
+    <string name="downloads_status_queued">Queued</string>
+    <string name="downloads_status_failed">Failed</string>
+    <string name="downloads_status_canceled">Canceled</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_target_dir">Target folder</string>
+    <string name="settings_target_dir_default">Download/Music (default)</string>
+    <string name="settings_target_dir_change">Change…</string>
+    <string name="settings_sources">Music sources</string>
+    <string name="settings_quality">Prefer lossless</string>
+    <string name="settings_write_lrc">Save .lrc lyrics next to songs</string>
+    <string name="settings_embed_cover">Embed cover art</string>
+    <string name="settings_embed_lyrics">Embed lyrics</string>
+    <string name="settings_logs">Logs</string>
+    <string name="settings_log_path_en">English log path</string>
+    <string name="settings_log_path_zh">Chinese log path</string>
+    <string name="settings_export_logs">Export logs</string>
+    <string name="settings_about">About</string>
+
+    <!-- Toasts / errors -->
+    <string name="toast_added_to_downloads">Added to downloads</string>
+    <string name="toast_python_not_ready">Python engine is not ready yet</string>
+    <string name="toast_search_failed">Search failed: %1$s</string>
+    <string name="toast_download_failed">Download failed: %1$s</string>
+</resources>

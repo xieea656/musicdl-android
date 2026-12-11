@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MusicDL</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_search">搜索</string>
+    <string name="nav_history">历史记录</string>
+    <string name="nav_downloads">下载</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Generic -->
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确定</string>
+    <string name="action_delete">删除</string>
+    <string name="action_retry">重试</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_resume">继续</string>
+    <string name="action_export">导出</string>
+    <string name="action_clear">清空</string>
+    <string name="unknown_artist">未知歌手</string>
+    <string name="unknown_album">未知专辑</string>
+
+    <!-- Search -->
+    <string name="search_hint">歌曲或歌手…</string>
+    <string name="search_button">搜索</string>
+    <string name="search_empty">跨平台搜索歌曲，检索记录会保存在「历史记录」。</string>
+    <string name="search_no_results">没有结果，换个关键词或增加音乐源试试。</string>
+
+    <!-- History -->
+    <string name="history_empty">还没有检索记录。</string>
+    <string name="history_title">历史记录</string>
+    <string name="history_songs_count">%1$d 首</string>
+    <string name="history_detail_title">检索结果</string>
+    <string name="history_delete_confirm">删除这条检索记录？</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">下载</string>
+    <string name="downloads_empty">还没有下载任务。</string>
+    <string name="downloads_status_completed">完成</string>
+    <string name="downloads_status_running">进行中</string>
+    <string name="downloads_status_interrupted">中断</string>
+    <string name="downloads_status_paused">已暂停</string>
+    <string name="downloads_status_queued">排队中</string>
+    <string name="downloads_status_failed">失败</string>
+    <string name="downloads_status_canceled">已取消</string>
+
+    <!-- Settings -->
+    <string name="settings_title">设置</string>
+    <string name="settings_target_dir">目标目录</string>
+    <string name="settings_target_dir_default">Download/Music（默认）</string>
+    <string name="settings_target_dir_change">更改…</string>
+    <string name="settings_sources">音乐源</string>
+    <string name="settings_quality">优先无损</string>
+    <string name="settings_write_lrc">同时保存 .lrc 歌词文件</string>
+    <string name="settings_embed_cover">内嵌封面</string>
+    <string name="settings_embed_lyrics">内嵌歌词</string>
+    <string name="settings_logs">日志</string>
+    <string name="settings_log_path_en">英文日志路径</string>
+    <string name="settings_log_path_zh">中文日志路径</string>
+    <string name="settings_export_logs">导出日志</string>
+    <string name="settings_about">关于</string>
+
+    <!-- Toasts / errors -->
+    <string name="toast_added_to_downloads">已加入下载</string>
+    <string name="toast_python_not_ready">Python 引擎尚未就绪</string>
+    <string name="toast_search_failed">搜索失败：%1$s</string>
+    <string name="toast_download_failed">下载失败：%1$s</string>
+</resources>
