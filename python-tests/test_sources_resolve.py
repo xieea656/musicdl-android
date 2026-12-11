@@ -54,7 +54,7 @@ QIANQIAN_RECORD = {
     "pic": "https://img01.dmhmusic.com/x.jpg",
 }
 MIGU_RECORD = load_fixture("migu_search.json")["songResultData"]["result"][0]
-QQ_RECORD = {"mid": "0039MnYb0qxYhV", "title": "晴天", "singer": [{"name": "周杰伦"}], "album": {"name": "叶惠美"}, "interval": 269}
+QQ_RECORD = {"mid": "0039MnYb0qxYhV", "title": "晴天", "singer": [{"name": "周杰伦"}], "album": {"name": "叶惠美", "mid": "000MkMni19ClKG"}, "interval": 269}
 
 
 def test_kuwo_resolve_returns_flac(monkeypatch):

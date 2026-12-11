@@ -49,10 +49,11 @@ class UiFormatTest {
 
     @Test
     fun `fraction and percent are clamped`() {
-        assertEquals(0f, UiFormat.fraction(0, 0), 0.0001f)
-        assertEquals(0f, UiFormat.fraction(5, 0), 0.0001f)
-        assertEquals(0.5f, UiFormat.fraction(50, 100), 0.0001f)
-        assertEquals(1f, UiFormat.fraction(200, 100), 0.0001f)
+        // Exact values only: no float delta overload needed.
+        assertEquals(0f, UiFormat.fraction(0, 0))
+        assertEquals(0f, UiFormat.fraction(5, 0))
+        assertEquals(0.5f, UiFormat.fraction(50, 100))
+        assertEquals(1f, UiFormat.fraction(200, 100))
         assertEquals(0, UiFormat.percent(0, 0))
         assertEquals(33, UiFormat.percent(1, 3))
         assertEquals(100, UiFormat.percent(200, 100))

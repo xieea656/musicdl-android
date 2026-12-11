@@ -2,7 +2,7 @@
 
 import pytest
 
-from musicdl_core import api, registry, util
+from musicdl_core import SOURCE_IDS, api, registry, util
 from musicdl_core.sources import kugou, kuwo, netease, qq
 from musicdl_core.sources.base import SourceError
 
@@ -119,11 +119,11 @@ def test_search_all_clamps_limit(monkeypatch):
 
 def test_search_all_defaults_to_all_sources(monkeypatch):
     calls = []
-    for source_id in registry.SOURCE_IDS:
+    for source_id in SOURCE_IDS:
         client = registry.get_client(source_id)
         monkeypatch.setattr(client, "search", lambda keyword, limit, sid=source_id: calls.append(sid) or [])
     api.search_all("晴天", None, 1)
-    assert sorted(calls) == sorted(registry.SOURCE_IDS)
+    assert sorted(calls) == sorted(SOURCE_IDS)
 
 
 # --- resolve_song ---------------------------------------------------------
@@ -218,7 +218,7 @@ def test_resolve_song_without_download_url_fails(monkeypatch):
 # --- fetch_lyrics ---------------------------------------------------------
 def test_fetch_lyrics_uses_source_provider(monkeypatch):
     monkeypatch.setattr(netease.CLIENT, "fetch_lyric", lambda record: ("[00:01.00]晴天", "netease"))
-    payload = api.fetch_lyrics({"source": "netease", "sourceId": "1", "title": "晴天", "artist": "周杰伦", "raw": "{}"})
+    payload = api.fetch_lyrics({"source": "netease", "sourceId": "1", "title": "晴天", "artist": "周杰伦", "raw": '{"id": 1}'})
     assert payload["ok"] is True
     assert payload["provider"] == "netease"
     assert payload["lyrics"] == "[00:01.00]晴天"

@@ -46,6 +46,7 @@
     <string name="search_no_results">没有结果，换个关键词或增加音乐源试试。</string>
     <string name="search_clear">清空结果</string>
     <string name="search_loading">搜索中…</string>
+    <string name="search_no_source">没有启用的音乐源，请先到设置里开启。</string>
     <string name="search_error_title">搜索失败</string>
     <string name="search_results_count">%1$d 个结果</string>
     <string name="search_selected_count">已选 %1$d 首</string>

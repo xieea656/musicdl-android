@@ -158,29 +158,38 @@ fun SearchScreen() {
                 }
             }
 
-            LazyRow(
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(SourceIds.ALL, key = { it }) { source ->
-                    val checked = source in state.enabledSources
-                    FilterChip(
-                        selected = checked,
-                        onClick = { viewModel.toggleSource(source) },
-                        label = { Text(stringResource(sourceNameRes(source))) },
-                        leadingIcon = if (checked) {
-                            {
-                                Icon(
-                                    imageVector = Icons.Filled.Check,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                            }
-                        } else {
-                            null
-                        },
-                    )
+            if (state.availableSources.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.search_no_source),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+                )
+            } else {
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(state.availableSources, key = { it }) { source ->
+                        val checked = source in state.enabledSources
+                        FilterChip(
+                            selected = checked,
+                            onClick = { viewModel.toggleSource(source) },
+                            label = { Text(stringResource(sourceNameRes(source))) },
+                            leadingIcon = if (checked) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                        )
+                    }
                 }
             }
 

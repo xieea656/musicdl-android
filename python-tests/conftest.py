@@ -232,4 +232,6 @@ def offline_http(monkeypatch):
         raise requests.ConnectionError("network disabled in unit tests")
 
     monkeypatch.setattr(http, "request", _blocked)
-    monkeypatch.setattr(audio, "probe_audio", lambda *args, **kwargs: fake_probe_result(ok=False))
+    # audio.probe_audio talks to http.session() directly; blocking the session
+    # makes it degrade to ok=False without reaching a socket.
+    monkeypatch.setattr(http, "session", _blocked)

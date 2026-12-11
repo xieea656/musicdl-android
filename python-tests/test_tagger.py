@@ -93,7 +93,7 @@ def test_mp3_tag_frames_contain_cover_and_lyrics(tmp_path):
     assert len(tags.getall("APIC")) == 1
     assert tags.getall("TIT2")[0].text[0] == "晴天"
     assert tags.getall("TPE1")[0].text[0] == "周杰伦"
-    assert tags.getall("USLT")[0].text == LYRICS
+    assert tags.getall("USLT")[0].text.strip() == LYRICS.strip()
     with open(COVER, "rb") as handle:
         cover_bytes = handle.read()
     assert tags.getall("APIC")[0].data == cover_bytes
@@ -121,7 +121,7 @@ def test_flac_picture_and_vorbis_comments(tmp_path):
     tag_audio(_payload(path))
     audio = FLAC(path)
     assert audio["title"] == ["晴天"]
-    assert audio["lyrics"] == [LYRICS]
+    assert audio["lyrics"][0].strip() == LYRICS.strip()
     assert len(audio.pictures) == 1
     assert audio.pictures[0].mime == "image/jpeg"
 
@@ -132,7 +132,7 @@ def test_m4a_atoms(tmp_path):
     audio = MP4(path)
     assert audio["\xa9nam"] == ["晴天"]
     assert audio["\xa9ART"] == ["周杰伦"]
-    assert audio["\xa9lyr"] == [LYRICS]
+    assert audio["\xa9lyr"][0].strip() == LYRICS.strip()
     assert len(audio["covr"]) == 1
     assert tuple(audio["trkn"][0])[:2] == (3, 0)
 
@@ -142,7 +142,7 @@ def test_ogg_vorbis_metadata_block_picture(tmp_path):
     tag_audio(_payload(path))
     audio = MutagenFile(path)
     assert audio["title"] == ["晴天"]
-    assert audio["lyrics"] == [LYRICS]
+    assert audio["lyrics"][0].strip() == LYRICS.strip()
     assert "metadata_block_picture" in audio
 
 

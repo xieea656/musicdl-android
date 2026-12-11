@@ -234,7 +234,8 @@ def _tag_mp4(path: str, fields: dict, cover_data: bytes, cover_mime: str) -> lis
             audio["trkn"] = [(number, 0)]
             embedded.append("trkn")
     if fields["source"]:
-        audio["----:top.xieea.musicdl:source"] = [fields["source"]]
+        # Freeform MP4 atoms must store UTF-8 bytes, not str.
+        audio["----:top.xieea.musicdl:source"] = [fields["source"].encode("utf-8")]
         embedded.append("MusicDL-Source")
     if cover_data:
         image_format = MP4Cover.FORMAT_PNG if cover_mime == "image/png" else MP4Cover.FORMAT_JPEG

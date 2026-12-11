@@ -23,6 +23,9 @@ import top.xieea.musicdl.ui.common.UiFormat
 /** Everything the search screen renders. Selection is stored as indices into [results]. */
 data class SearchUiState(
     val keyword: String = "",
+    /** Sources enabled in Settings; only these can be searched. */
+    val availableSources: List<String> = SourceIds.DEFAULT_ENABLED,
+    /** Sources selected for the next search (subset of [availableSources]). */
     val enabledSources: Set<String> = SourceIds.DEFAULT_ENABLED.toSet(),
     val isSearching: Boolean = false,
     val loadingResults: Boolean = false,
@@ -51,23 +54,25 @@ class SearchViewModel : ViewModel() {
 
     /** Currently displayed record; null keeps the results list in sync as empty. */
     private val recordIdFlow = MutableStateFlow<Long?>(null)
-    private var settingsApplied = false
 
     init {
         // Keep the local source selection and per-source limit in sync with settings.
         viewModelScope.launch {
             val settingsFlow = runCatching { settingsRepo.settings }.getOrNull() ?: return@launch
             settingsFlow.collect { settings ->
+                val ordered = orderedSources(settings.sources)
                 _state.update { current ->
-                    if (!settingsApplied) {
-                        settingsApplied = true
-                        current.copy(
-                            enabledSources = settings.sources.toSet(),
-                            limitPerSource = settings.searchLimitPerSource,
-                        )
-                    } else {
-                        current.copy(limitPerSource = settings.searchLimitPerSource)
-                    }
+                    val changed = current.availableSources != ordered
+                    current.copy(
+                        availableSources = ordered,
+                        // Reset the per-session selection when Settings changes.
+                        enabledSources = if (changed) {
+                            ordered.toSet()
+                        } else {
+                            current.enabledSources.filter { it in ordered }.toSet()
+                        },
+                        limitPerSource = settings.searchLimitPerSource,
+                    )
                 }
             }
         }
@@ -229,6 +234,11 @@ class SearchViewModel : ViewModel() {
             R.string.toast_download_failed,
             listOf<Any>(error.message ?: error.toString()),
         )
+
+    private fun orderedSources(sources: List<String>): List<String> {
+        val unique = sources.toSet()
+        return SourceIds.ALL.filter { it in unique } + unique.filter { it !in SourceIds.ALL }
+    }
 
     private fun isPythonNotReady(error: Throwable): Boolean {
         if (error is UnsupportedOperationException) return true

@@ -46,6 +46,7 @@
     <string name="search_no_results">No results. Try another keyword or enable more sources.</string>
     <string name="search_clear">Clear results</string>
     <string name="search_loading">Searching…</string>
+    <string name="search_no_source">No sources enabled. Turn one on in Settings.</string>
     <string name="search_error_title">Search failed</string>
     <string name="search_results_count">%1$d results</string>
     <string name="search_selected_count">%1$d selected</string>

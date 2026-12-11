@@ -90,12 +90,14 @@ def test_parse_mp3_frame_reads_bitrate_and_sample_rate():
 
 
 def test_probe_audio_flac_uses_range_headers(monkeypatch):
+    url = "http://kw-er.example.com/F000000bYDlc2XxKLs.flac"
     response = FakeResponse(
         content=flac_sample(),
         headers={"Content-Type": "audio/x-flac", "Content-Range": "bytes 0-65535/55397039"},
+        url=url,
     )
     monkeypatch.setattr(http, "session", lambda: FakeSession(response))
-    result = audio.probe_audio("http://kw-er.example.com/F000000bYDlc2XxKLs.flac", duration_sec=269)
+    result = audio.probe_audio(url, duration_sec=269)
     assert result["ok"] is True
     assert result["ext"] == "flac"
     assert result["sizeBytes"] == 55397039

@@ -33,10 +33,22 @@ object DownloadErrors {
         en = "Failed to resolve the download URL: ${detail.ifBlank { "unknown reason" }}",
     )
 
-    fun networkError(url: String, statusCode: Int, detail: String): BilingualError = BilingualError(
-        zh = "网络错误（HTTP $statusCode）：${detail.ifBlank { url }}",
-        en = "Network error (HTTP $statusCode): ${detail.ifBlank { url }}",
-    )
+    fun networkError(url: String, statusCode: Int, detail: String): BilingualError {
+        val safeUrl = url.ifBlank { "unknown URL" }
+        val safeDetail = detail.trim()
+        return BilingualError(
+            zh = if (safeDetail.isEmpty()) {
+                "网络错误（HTTP $statusCode）：$safeUrl"
+            } else {
+                "网络错误（HTTP $statusCode）：$safeUrl $safeDetail"
+            },
+            en = if (safeDetail.isEmpty()) {
+                "Network error (HTTP $statusCode) for $safeUrl"
+            } else {
+                "Network error (HTTP $statusCode) for $safeUrl: $safeDetail"
+            },
+        )
+    }
 
     fun incomplete(downloaded: Long, expected: Long): BilingualError = BilingualError(
         zh = "下载不完整：已下载 $downloaded / $expected 字节，可重试续传",
