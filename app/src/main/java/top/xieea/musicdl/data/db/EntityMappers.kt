@@ -13,39 +13,24 @@ val DownloadTaskEntity.downloadStatus: DownloadStatus
 /**
  * Mapping between Room entities and the UI-facing models declared in
  * `core/model`. Pure Kotlin, covered by JVM unit tests.
+ *
+ * Declared as top-level extension functions so call sites can simply import
+ * `top.xieea.musicdl.data.db.toTask` and use `entity.toTask()`.
  */
-object EntityMappers {
 
-    fun SearchRecordEntity.toRecord(): SearchRecord = SearchRecord(
-        id = id,
-        keyword = keyword,
-        createdAt = createdAt,
-        sources = sources,
-        resultCount = resultCount,
-    )
+fun SearchRecordEntity.toRecord(): SearchRecord = SearchRecord(
+    id = id,
+    keyword = keyword,
+    createdAt = createdAt,
+    sources = sources,
+    resultCount = resultCount,
+)
 
-    fun RecordedSongEntity.toSong(): RecordedSong = RecordedSong(
-        id = id,
-        recordId = recordId,
-        hit = SearchHit(
-            id = hitId,
-            source = source,
-            sourceId = sourceId,
-            title = title,
-            artist = artist,
-            album = album,
-            durationSec = durationSec,
-            coverUrl = coverUrl,
-            year = year,
-            qualityHint = qualityHint,
-            raw = raw,
-        ),
-    )
-
-    fun SearchHit.toEntity(recordId: Long, position: Int): RecordedSongEntity = RecordedSongEntity(
-        recordId = recordId,
-        position = position,
-        hitId = id,
+fun RecordedSongEntity.toSong(): RecordedSong = RecordedSong(
+    id = id,
+    recordId = recordId,
+    hit = SearchHit(
+        id = hitId,
         source = source,
         sourceId = sourceId,
         title = title,
@@ -56,43 +41,59 @@ object EntityMappers {
         year = year,
         qualityHint = qualityHint,
         raw = raw,
-    )
+    ),
+)
 
-    fun DownloadTaskEntity.toTask(): DownloadTask = DownloadTask(
-        id = id,
-        source = source,
-        sourceId = sourceId,
-        title = title,
-        artist = artist,
-        album = album,
-        coverUrl = coverUrl,
-        ext = ext,
-        qualityLabel = qualityLabel,
-        status = downloadStatus,
-        progressBytes = progressBytes,
-        totalBytes = totalBytes,
-        bytesPerSecond = bytesPerSecond,
-        fileName = fileName,
-        targetDisplayPath = targetDisplayPath,
-        errorZh = errorZh,
-        errorEn = errorEn,
-        createdAt = createdAt,
-        updatedAt = updatedAt,
-        finishedAt = finishedAt,
-    )
+fun SearchHit.toEntity(recordId: Long, position: Int): RecordedSongEntity = RecordedSongEntity(
+    recordId = recordId,
+    position = position,
+    hitId = id,
+    source = source,
+    sourceId = sourceId,
+    title = title,
+    artist = artist,
+    album = album,
+    durationSec = durationSec,
+    coverUrl = coverUrl,
+    year = year,
+    qualityHint = qualityHint,
+    raw = raw,
+)
 
-    /** Rebuilds the catalogue hit needed for a later resolve call. */
-    fun DownloadTaskEntity.toSearchHit(): SearchHit = SearchHit(
-        id = "",
-        source = source,
-        sourceId = sourceId,
-        title = title,
-        artist = artist,
-        album = album,
-        durationSec = durationSec,
-        coverUrl = coverUrl,
-        year = year,
-        qualityHint = qualityLabel,
-        raw = sourceRaw,
-    )
-}
+fun DownloadTaskEntity.toTask(): DownloadTask = DownloadTask(
+    id = id,
+    source = source,
+    sourceId = sourceId,
+    title = title,
+    artist = artist,
+    album = album,
+    coverUrl = coverUrl,
+    ext = ext,
+    qualityLabel = qualityLabel,
+    status = downloadStatus,
+    progressBytes = progressBytes,
+    totalBytes = totalBytes,
+    bytesPerSecond = bytesPerSecond,
+    fileName = fileName,
+    targetDisplayPath = targetDisplayPath,
+    errorZh = errorZh,
+    errorEn = errorEn,
+    createdAt = createdAt,
+    updatedAt = updatedAt,
+    finishedAt = finishedAt,
+)
+
+/** Rebuilds the catalogue hit needed for a later resolve call. */
+fun DownloadTaskEntity.toSearchHit(): SearchHit = SearchHit(
+    id = "",
+    source = source,
+    sourceId = sourceId,
+    title = title,
+    artist = artist,
+    album = album,
+    durationSec = durationSec,
+    coverUrl = coverUrl,
+    year = year,
+    qualityHint = qualityLabel,
+    raw = sourceRaw,
+)

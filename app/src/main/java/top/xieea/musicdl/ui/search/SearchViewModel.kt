@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
@@ -50,7 +49,8 @@ class SearchViewModel : ViewModel() {
     private val _events = MutableSharedFlow<UiEvent>(extraBufferCapacity = 16)
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
-    private val recordIdFlow = MutableStateFlow(-1L)
+    /** Currently displayed record; null keeps the results list in sync as empty. */
+    private val recordIdFlow = MutableStateFlow<Long?>(null)
     private var settingsApplied = false
 
     init {
@@ -74,9 +74,12 @@ class SearchViewModel : ViewModel() {
         // The repository persists a record; the actual hits are replayed from it.
         viewModelScope.launch {
             recordIdFlow
-                .filter { it > 0L }
                 .flatMapLatest { id ->
-                    runCatching { searchRepo.songs(id) }.getOrElse { flowOf(emptyList()) }
+                    if (id == null || id <= 0L) {
+                        flowOf(emptyList())
+                    } else {
+                        runCatching { searchRepo.songs(id) }.getOrElse { flowOf(emptyList()) }
+                    }
                 }
                 .collect { recorded ->
                     _state.update {
@@ -120,7 +123,7 @@ class SearchViewModel : ViewModel() {
     }
 
     fun clearResults() {
-        recordIdFlow.value = -1L
+        recordIdFlow.value = null
         _state.update {
             it.copy(
                 results = emptyList(),
@@ -144,7 +147,7 @@ class SearchViewModel : ViewModel() {
             return
         }
 
-        recordIdFlow.value = -1L
+        recordIdFlow.value = null
         _state.update {
             it.copy(
                 keyword = keyword,

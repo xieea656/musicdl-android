@@ -9,7 +9,9 @@ import top.xieea.musicdl.core.contracts.SettingsRepositoryApi
 import top.xieea.musicdl.core.model.AppSettings
 import top.xieea.musicdl.core.model.RecordedSong
 import top.xieea.musicdl.core.model.SearchRecord
-import top.xieea.musicdl.data.db.EntityMappers
+import top.xieea.musicdl.data.db.toEntity
+import top.xieea.musicdl.data.db.toRecord
+import top.xieea.musicdl.data.db.toSong
 import top.xieea.musicdl.data.db.MusicDlDatabase
 import top.xieea.musicdl.data.db.SearchRecordEntity
 import top.xieea.musicdl.log.BilingualLog

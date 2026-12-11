@@ -80,7 +80,7 @@ python3 scripts/verify_consistency.py
 | 没有跟踪构建产物/压缩包/`.apk`/`.class`/`__pycache__` 等 | 误 `git add` 了构建目录 |
 | 没有 > 2 MiB 的跟踪文件 | 误提交大文件（APK/音频样本） |
 | `.gitignore` 覆盖 `build/`、`.gradle/`、`__pycache__/`、`*.pyc`、`local.properties`、`*.apk`、`work/` | 忽略规则被删 |
-| 没有绝对开发机路径（`/home/…`、`/Users/…`、`C:\Users\…`） | 代码/文档里硬编码了本机路径 |
+| 没有绝对开发机路径（Linux home、macOS 用户目录、Windows 用户目录等本机路径） | 代码/文档里硬编码了本机路径 |
 | 没有形如 GitHub token / AWS key / 私钥 / JWT 的字符串 | 把真实密钥写进了仓库 |
 | 必需文档存在、README 相对链接可解析、README 写明 CI/日志路径/目标目录/许可证 | 文档缺失或链接失效 |
 | `LICENSE` 是 PolyForm Noncommercial 1.0.0、`NOTICE.md` 保留上游署名 | 改坏了许可证 |
